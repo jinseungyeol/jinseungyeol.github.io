@@ -8,7 +8,7 @@
       { "label": "역할", "value": "퍼블리싱 + AI 보조 워크플로우와 디자인 토큰 체계 설계" },
       {
         "label": "기술",
-        "value": "HTML, CSS, JavaScript, GSAP, Figma, Tokens Studio, GitHub Actions"
+        "value": "HTML, CSS, JavaScript, GSAP, Figma, Tokens Studio, GitHub Actions, Claude Code"
       },
       { "label": "환경", "value": "Cafe24 13개 브랜드 monorepo" },
       {

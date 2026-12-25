@@ -70,7 +70,7 @@ export const SideProject = () => {
             }}
             by="character"
           >
-            Frontend Side Projects
+            Side Projects
           </TextAnimate>
         </motion.div>
       </div>
@@ -81,18 +81,22 @@ export const SideProject = () => {
           )}
         />
         <div className="relative max-w-[1400px] mx-auto px-0 md:px-20 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          {sideProjectData.map((item) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              viewport={{ once: true, amount: 0.3 }}
-              className="h-full"
-            >
-              <SideProjectCard {...item} />
-            </motion.div>
-          ))}
+          {sideProjectData.map((item, idx) => {
+            // 첫 카드는 첫 줄 전체 너비로 둔다.
+            const featured = idx === 0;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                viewport={{ once: true, amount: 0.3 }}
+                className={cn("h-full", featured && "md:col-span-2")}
+              >
+                <SideProjectCard {...item} featured={featured} />
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </div>

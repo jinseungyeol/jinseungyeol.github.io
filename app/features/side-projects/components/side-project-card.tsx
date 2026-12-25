@@ -6,6 +6,7 @@ import { CardTitle } from "~/common/components/ui/card";
 import { MagicCard } from "~/common/components/ui/magic-card";
 import { motion } from "framer-motion";
 import MoveLink from "~/common/components/ui/move-link";
+import { cn } from "~/lib/utils";
 
 interface SideProjectCardProps {
   title: string;
@@ -13,6 +14,7 @@ interface SideProjectCardProps {
   period: string;
   imageUrl: string;
   details: { label: string; value: string }[];
+  featured?: boolean;
 }
 
 export default function SideProjectCard({
@@ -21,6 +23,7 @@ export default function SideProjectCard({
   period,
   imageUrl,
   details,
+  featured = false,
 }: SideProjectCardProps) {
   return (
     <MagicCard
@@ -36,10 +39,26 @@ export default function SideProjectCard({
         viewport={{ once: true, amount: 0.3 }}
         className="h-full"
       >
-        <Card className="relative h-full">
-          <div className="flex justify-center items-center">
+        <Card
+          className={cn(
+            "relative h-full",
+            featured && "md:flex-row md:items-stretch md:gap-2"
+          )}
+        >
+          <div
+            className={cn(
+              "flex justify-center items-center",
+              featured && "md:w-1/2 md:shrink-0"
+            )}
+          >
             <img src={imageUrl} alt="" />
           </div>
+          <div
+            className={cn(
+              "flex flex-col gap-6 flex-1",
+              featured && "md:justify-center md:py-6"
+            )}
+          >
           <CardHeader>
             <CardTitle className="text-xl font-bold">{title}</CardTitle>
             <CardAction className="font-medium">{period}</CardAction>
@@ -61,7 +80,7 @@ export default function SideProjectCard({
             </div>
           </CardContent>
           {links && links.length > 0 && (
-            <CardFooter className="flex gap-2 flex-wrap">
+            <CardFooter className={cn("flex gap-2 flex-wrap", featured && "md:mt-0")}>
               {links.map((l, idx) => (
                 <MoveLink
                   key={idx}
@@ -72,6 +91,7 @@ export default function SideProjectCard({
               ))}
             </CardFooter>
           )}
+          </div>
         </Card>
       </motion.div>
     </MagicCard>

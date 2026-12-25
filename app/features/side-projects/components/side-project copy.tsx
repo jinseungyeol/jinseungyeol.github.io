@@ -88,7 +88,7 @@ export const SideProject = () => {
             }}
             by="character"
           >
-            Frontend Side Projects
+            Side Projects
           </TextAnimate>
         </motion.div>
       </div>

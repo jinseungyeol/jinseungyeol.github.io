@@ -1,5 +1,21 @@
 [
   {
+    "title": "AR 네일 트라이온 웹앱",
+    "period": "",
+    "imageUrl": "/assets/images/preview/preview_side05.png",
+    "details": [
+      { "label": "기술", "value": "Next.js, YOLOv8n-seg, MediaPipe, LiteRT.js, Claude Code" },
+      {
+        "label": "설명",
+        "value": "카메라로 비춘 손톱을 인식해 네일 디자인을 입혀보는 웹앱입니다. 손톱 인식 모델을 파인튜닝하고, iOS Safari에서 앱이 종료되는 문제를 추론 엔진 교체로 개선했습니다. Claude Code로 개발하며 단계마다 결과를 직접 확인하고 승인했습니다."
+      }
+    ],
+    "links": [
+      { "to": "https://tan-alibi-93d.notion.site/AR-44115fb2e2a881fcad5fdb17ed0a8068", "text": "프로젝트 소개" },
+      { "to": "https://github.com/jinseungyeol/case-studies/tree/main/nail-ar-tryon", "text": "기술 문서" }
+    ]
+  },
+  {
     "title": "디즈니플러스 클론 웹앱",
     "period": "",
     "imageUrl": "/assets/images/preview/preview_side03.png",
